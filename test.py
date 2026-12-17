@@ -6,15 +6,16 @@ def generate_password(length=12):
     password = ''.join(random.choice(characters) for _ in range(length))
     return password
 
-length = int(input("Enter password length: "))
-count = int(input("How many passwords to generate? "))
+new_password = generate_password()
+print(f"Generated Password: {new_password}")
 
-passwords = [generate_password(length) for _ in range(count)]
+is_strong = len(new_password) >= 12 and any(c.isdigit() for c in new_password)
+print(f"Meets basic strength criteria: {is_strong}")
+with open("password.txt", "w") as file:
+    file.write(new_password)
+print("Saved to password.txt")
 
-with open("passwords.txt", "w") as file:
-    for pwd in passwords:
-        is_strong = len(pwd) >= 12 and any(c.isdigit() for c in pwd)
-        print(f"{pwd} | Strong: {is_strong}")
-        file.write(pwd + "\n")
+with open("password.txt", "r") as file:
+    saved_password = file.read()
+print(f"Verified saved password ({len(saved_password)} chars): {saved_password}")
 
-print(f"Saved {count} passwords to passwords.txt")
