@@ -23,18 +23,6 @@ def evaluate_strength(password):
     levels = ["Very Weak", "Weak", "Fair", "Good", "Strong", "Very Strong"]
     return levels[score]
 
-def main():
-    print("--- Secure Password Generator ---")
-    try:
-        length = int(input("Enter password length (minimum 6): "))
-        if length < 6:
-            print("Length too short. Defaulting to 12.")
-            length = 12
-        count = int(input("How many passwords to generate? "))
-        symbol_choice = input("Include symbols? (y/n): ").strip().lower()
-        use_symbols = symbol_choice != 'n'
-    except ValueError:
-        print("Invalid input detected. Using default settings.")
-        length, count, use_symbols = 12, 3, True
+
 
     
