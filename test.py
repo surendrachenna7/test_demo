@@ -37,12 +37,4 @@ def main():
         print("Invalid input detected. Using default settings.")
         length, count, use_symbols = 12, 3, True
 
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with open("passwords_log.txt", "a") as file:
-        file.write(f"\n--- Batch generated at {timestamp} ---\n")
-        for i in range(1, count + 1):
-            pwd = generate_password(length, use_symbols)
-            strength = evaluate_strength(pwd)
-            print(f"{i}. {pwd} [{strength}]")
-            file.write(f"{pwd} ({strength})\n")
-    print("All passwords appended to passwords_log.txt")
+    
