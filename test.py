@@ -47,5 +47,3 @@ def main():
             file.write(f"{pwd} ({strength})\n")
     print("All passwords appended to passwords_log.txt")
 
-if __name__ == "__main__":
-    main()
